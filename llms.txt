@@ -1,0 +1,49 @@
+# LTuwu - Lithuanian Furry Community Website
+
+## Project Overview
+LTuwu is a website for the Lithuanian furry community, serving as a hub to connect fellow furry enthusiasts. The site features a modern design with ASCII art styling and green terminal-like aesthetics.
+
+## Project Structure
+- `index.html` - Main website file containing the entire single-page application
+- `images/` - Directory containing logo and artwork files
+  - `logo.svg` - Desktop version of the LTuwu logo
+  - `mobile/logo.svg` - Mobile-optimized version of the logo
+- Favicon files - Various favicon formats for different devices and browsers
+- `site.webmanifest` - Web app manifest for PWA capabilities
+
+## Technology Stack
+- **Frontend**: Pure HTML5, CSS3, JavaScript
+- **Styling**: Custom CSS with responsive design
+- **Typography**: Roboto Mono monospace font
+- **Color Scheme**: Dark theme with neon green (#29ff00) accents on dark purple background (#020018)
+- **Architecture**: Single-page application with no external dependencies
+
+## Key Features
+- Responsive design that adapts between desktop and mobile layouts
+- ASCII art logo and branding
+- Discord integration for community connection
+- SEO optimized with Open Graph and Twitter meta tags
+- Structured data markup for search engines
+- PWA capabilities with web manifest
+- Terminal/hacker aesthetic design
+
+## Design Philosophy
+The website embraces a retro terminal/hacker aesthetic with:
+- Monospace fonts throughout
+- Neon green text on dark backgrounds
+- ASCII art elements
+- Minimalist, functional design
+- Smooth hover animations and transitions
+
+## Target Audience
+Lithuanian furry community members and enthusiasts looking to connect with like-minded individuals in Lithuania.
+
+## Development Notes
+- The site is built as a static website with no server-side dependencies
+- Uses semantic HTML5 elements for accessibility
+- Implements responsive design principles
+- Optimized for performance with efficient CSS and minimal JavaScript
+- Follows modern web standards and best practices
+
+## Community Focus
+The website serves as a gateway to the LTuwu Discord community, emphasizing connection and community building within the Lithuanian furry fandom.

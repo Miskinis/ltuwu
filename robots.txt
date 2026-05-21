@@ -1,0 +1,16 @@
+# Robots.txt for LTuwu - Lithuanian Furry Community
+# https://www.ltuwu.lt
+
+User-agent: *
+Allow: /
+Allow: /favicon.ico
+Allow: /apple-touch-icon.png
+Allow: /android-chrome-*.png
+Allow: /favicon-*.png
+Allow: /llms.txt
+
+# Sitemap location
+Sitemap: https://www.ltuwu.lt/sitemap.xml
+
+# Optimized crawl delay
+Crawl-delay: 0.5

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+    <!-- Main homepage -->
+    <url>
+        <loc>https://www.ltuwu.lt/</loc>
+        <lastmod>2025-07-23</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+
+        <!-- Rotating ASCII Images -->
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/logo.svg</image:loc>
+            <image:title>LTuwu server logo ascii artwork</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/boykisser.svg</image:loc>
+            <image:title>Boykisser meme ascii artwork</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/do_it_stink.svg</image:loc>
+            <image:title>Do it stink meme ascii artwork</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/do_it_stink_2.svg</image:loc>
+            <image:title>Do it stink variant meme ascii artwork</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/greed.svg</image:loc>
+            <image:title>Greed meme ascii artwork</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/no_bitches.svg</image:loc>
+            <image:title>No bitches meme ascii artwork</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/omnithick.svg</image:loc>
+            <image:title>Thick Omniman meme ascii artwork</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/squidward.svg</image:loc>
+            <image:title>Handsome Squidward meme ascii artwork</image:title>
+        </image:image>
+
+        <!-- Mobile versions of rotating images -->
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/mobile/logo.svg</image:loc>
+            <image:title>LTuwu server logo ascii artwork (mobile)</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/mobile/boykisser.svg</image:loc>
+            <image:title>Boykisser meme ascii artwork (mobile)</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/mobile/do_it_stink.svg</image:loc>
+            <image:title>Do it stink meme ascii artwork (mobile)</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/mobile/do_it_stink_2.svg</image:loc>
+            <image:title>Do it stink variant meme ascii artwork (mobile)</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/mobile/greed.svg</image:loc>
+            <image:title>Greed meme ascii artwork (mobile)</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/mobile/no_bitches.svg</image:loc>
+            <image:title>No bitches meme ascii artwork (mobile)</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/mobile/omnithick.svg</image:loc>
+            <image:title>Thick Omniman meme ascii artwork (mobile)</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/mobile/squidward.svg</image:loc>
+            <image:title>Handsome Squidward meme ascii artwork (mobile)</image:title>
+        </image:image>
+
+        <!-- Static images -->
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/images/discord_logo.svg</image:loc>
+            <image:title>Discord logo</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/android-chrome-512x512.png</image:loc>
+            <image:title>LTuwu logo</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/apple-touch-icon.png</image:loc>
+            <image:title>Apple touch icon</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/favicon.ico</image:loc>
+            <image:title>Favicon</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/favicon-32x32.png</image:loc>
+            <image:title>32x32 favicon</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.ltuwu.lt/favicon-16x16.png</image:loc>
+            <image:title>16x16 favicon</image:title>
+        </image:image>
+    </url>
+</urlset>
