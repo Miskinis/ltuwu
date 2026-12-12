@@ -40,6 +40,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.gstatic.com/s/robotomono/v23/L0xuDF4xlVMF-BfR8bXMIhJHg45mwgGEFl0_3vq_ROW4AJi8SJQt.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="images/mobile/logo.svg" media="(max-width: 40rem)" fetchpriority="high">
+    <link rel="preload" as="image" href="images/logo.svg" media="(min-width: 40.01rem)" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet"></noscript>
 
@@ -183,15 +185,19 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
+        justify-content: safe center;
         height: 50vh;
-        overflow: hidden;
+        overflow-x: hidden;
+        overflow-y: auto;
         min-height: 350px;
+        scrollbar-color: #2d3645 #020018;
+        scrollbar-width: thin;
     }
 
     .description h2 {
         font-weight: 300;
         margin-bottom: 1rem;
-        font-size: 1.4rem;
+        font-size: clamp(1.5rem, 1.9vw, 1.8rem);
         letter-spacing: 0.0625rem;
         text-align: center;
         border-bottom: 0.0625rem solid #58a6ff;
@@ -211,7 +217,7 @@
         line-height: 1.5;
         position: relative;
         padding-inline-start: 1.5rem;
-        font-size: 0.9rem;
+        font-size: clamp(1rem, 1.2vw, 1.1rem);
     }
 
     .description li:before {
@@ -292,10 +298,10 @@
         }
     }
 
-    /* Large screens (1920px to 4K) - moderate scaling */
-    @media (min-width: 120rem) and (max-width: 159.9rem) { /* 1920px to 2559px */
+    /* Large screens (1920px+) - moderate scaling */
+    @media (min-width: 120rem) { /* 1920px+ */
         .ascii-header {
-            height: 28vh;
+            height: 27vh;
         }
 
         .ascii-header svg {
@@ -305,29 +311,29 @@
 
         .description {
             padding-inline: 2rem;
-            height: 44vh;
+            height: 48vh;
         }
 
         .description h2 {
-            font-size: 1.8rem;
+            font-size: clamp(1.8rem, 1.2vw, 3.5rem);
             margin-bottom: 1.5rem;
         }
 
         .description li {
-            font-size: 1.1rem;
+            font-size: clamp(1.1rem, 0.75vw, 2rem);
             margin-bottom: 1.5rem;
             line-height: 1.7;
         }
 
         .clickable-container {
-            height: 28vh;
+            height: 25vh;
             padding-left: 2rem;
             padding-right: 2rem;
         }
     }
 
-    /* Ultra-wide screens (4K+) - full scaling */
-    @media (min-width: 160rem) { /* 2560px+ */
+    /* Ultra-wide / 4K screens with enough vertical room - full scaling */
+    @media (min-width: 160rem) and (min-height: 1800px) { /* 2560px+ and 1800px+ tall */
         .ascii-header {
             padding-inline: 4rem;
             padding-block-start: 3rem;
@@ -362,8 +368,77 @@
         }
     }
 
-    /* Mobile breakpoint */
-    @media (max-width: 56.25rem) {
+    /* Short desktop viewports - keep the Discord call to action above the fold */
+    @media (max-height: 820px) and (min-width: 56.3rem) {
+        .ascii-header {
+            min-height: 190px;
+            padding-block-start: 1rem;
+        }
+
+        .description {
+            min-height: 300px;
+        }
+
+        .clickable-container {
+            height: 20vh;
+            min-height: 90px;
+        }
+    }
+
+    /* Compact layout for narrow desktop widths and square / 4:3 / portrait viewports */
+    @media (min-width: 40rem) and (max-width: 119.99rem),
+           (min-width: 40rem) and (max-aspect-ratio: 1.45) {
+        .right-panel {
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .ascii-header {
+            height: auto;
+            min-height: 150px;
+            padding-block-start: 1rem;
+        }
+
+        .ascii-header svg {
+            max-width: 100%;
+        }
+
+        .description {
+            height: auto;
+            min-height: 0;
+            flex-grow: 0;
+            padding-block: 0.5rem;
+        }
+
+        .clickable-container {
+            height: auto;
+            min-height: 90px;
+        }
+
+        .discord-left {
+            flex: 0 0 20%;
+            height: auto;
+        }
+
+        .discord-left img {
+            width: 100%;
+            height: auto;
+        }
+
+        .discord-right {
+            flex: 1 1 0;
+            min-width: 0;
+            height: auto;
+        }
+
+        .discord-right svg {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    /* True portrait viewports - stack the artwork above the content */
+    @media (min-width: 40rem) and (max-width: 119.99rem) and (max-aspect-ratio: 1/1) {
         body {
             overflow-y: auto;
         }
@@ -375,10 +450,87 @@
         }
 
         .left-panel {
+            flex: 0 0 100vw;
+            height: 100vw;
+            min-height: 0;
+            padding: 1rem;
+            border-right: none;
+        }
+
+        .right-panel {
+            flex: 1 1 auto;
+            height: auto;
+            min-height: 0;
+            overflow-y: visible;
+            justify-content: flex-start;
+            gap: 1.5rem;
+        }
+
+        .ascii-header {
+            height: auto;
+            min-height: 0;
+            padding-block-start: 1rem;
+            overflow: visible;
+        }
+
+        .ascii-header svg {
+            width: 100%;
+            max-width: 100%;
+            max-height: none;
+            height: auto;
+        }
+
+        .description {
+            height: auto;
+            min-height: 0;
+            flex-grow: 0;
+            padding-block: 0.5rem;
+        }
+
+        .clickable-container {
+            height: auto;
+            min-height: 90px;
+        }
+
+        .discord-left {
+            flex: 0 0 20%;
+            height: auto;
+        }
+
+        .discord-left img {
+            width: 100%;
+            height: auto;
+        }
+
+        .discord-right {
+            flex: 1 1 0;
+            min-width: 0;
+            height: auto;
+        }
+
+        .discord-right svg {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 40rem) {
+        body {
+            overflow-y: auto;
+        }
+
+        .container {
+            flex-direction: column;
+            height: auto;
+            min-height: 100vh;
+        }
+
+        .left-panel {
+            flex: 0 0 40vh;
             height: 40vh;
             min-height: 300px;
             border-right: none;
-            border-bottom: 0.0625rem solid #2d3645;
         }
 
         .right-panel {
@@ -415,6 +567,47 @@
         }
     }
 
+    /* Stack the Discord link when the text column is too narrow */
+    @media (max-width: 50rem) {
+        .clickable-container {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: auto;
+            min-height: 0;
+            gap: 0.75rem;
+            padding: 1rem;
+        }
+
+        .discord-left {
+            flex: 0 0 auto;
+            width: clamp(84px, 22vw, 140px);
+            height: auto;
+        }
+
+        .discord-left img {
+            width: 100%;
+            height: auto;
+        }
+
+        .discord-right {
+            flex: 0 0 auto;
+            width: 100%;
+            min-width: 0;
+            height: auto;
+        }
+
+        .discord-right svg {
+            width: 100%;
+            height: auto;
+            min-height: 110px;
+        }
+
+        .discord-right .ascii-mobile {
+            max-width: 560px;
+        }
+    }
+
     .nav-links a {
         color: #a7b1be;
         text-decoration: none;
@@ -444,12 +637,14 @@
     <!-- Left Panel - Full Height ASCII -->
     <section class="left-panel">
     <picture style="width: 100%; height: 100%;">
-        <source media="(max-width: 56.25rem)" srcset="images/mobile/logo.svg" id="mobile-source">
+        <source media="(max-width: 40rem)" srcset="images/mobile/logo.svg" id="mobile-source">
         <img alt="LTuwu server logo ascii artwork"
              id="ascii_art"
              class="ascii-img"
              fetchpriority="high"
              loading="eager"
+             width="1957"
+             height="1955"
              src="images/logo.svg"/>
     </picture>
     </section>
@@ -499,12 +694,12 @@
            rel="noopener noreferrer"
            target="_blank">
             <div class="discord-left">
-                <img alt="Discord logo" loading="eager" src="images/discord_logo.svg"/>
+                <img alt="Discord logo" loading="eager" width="853" height="851" src="images/discord_logo.svg"/>
             </div>
             <div class="discord-right">
                 <!-- Desktop version - single line -->
                 <svg class="ascii-desktop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 200" width="810" height="200">
-                  <text fill="#29ff00" font-family="'Courier New', Courier, monospace" font-size="14" dominant-baseline="hanging" text-anchor="start" style="white-space: pre;">
+                  <text fill="#29ff00" font-family="'Courier New', Courier, monospace" font-size="14" dominant-baseline="hanging" text-anchor="start" style="white-space: pre;" transform="translate(0, 34)">
                     <tspan x="0" y="20">      _         _                                             _  _                            _</tspan>
                     <tspan x="0" y="40">     | |       (_)                                           | |(_)                          | |</tspan>
                     <tspan x="0" y="60">     | |  ___   _  _ __     _   _  ___     ___   _ __      __| | _  ___   ___  ___   _ __  __| |</tspan>
@@ -516,7 +711,7 @@
 
                 <!-- Mobile version - two lines -->
                 <svg class="ascii-mobile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
-                  <text fill="#29ff00" font-family="'Courier New', Courier, monospace" font-size="12" dominant-baseline="hanging" text-anchor="start" style="white-space: pre;">
+                  <text fill="#29ff00" font-family="'Courier New', Courier, monospace" font-size="12" dominant-baseline="hanging" text-anchor="start" style="white-space: pre;" transform="translate(0, 25)">
                     <!-- First part -->
                     <tspan x="0" y="20">      _         _                                      </tspan>
                     <tspan x="0" y="40">     | |       (_)                                     </tspan>
